@@ -1,0 +1,138 @@
+.menuButton {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-3);
+  background: var(--color-neutral-3);
+  border: 1px solid var(--color-neutral-6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--ease-out);
+}
+
+.menuButton:hover {
+  background: var(--color-neutral-4);
+  border-color: var(--color-accent-9);
+  transform: scale(1.05);
+}
+
+.menuIcon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-neutral-12);
+  transition: color 0.3s var(--ease-out);
+}
+
+.menuButton:hover .menuIcon {
+  color: var(--color-accent-10);
+}
+
+.menuOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s var(--ease-out);
+  z-index: 998;
+  backdrop-filter: blur(4px);
+}
+
+.menuOverlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menuPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background: var(--color-neutral-2);
+  border-left: 1px solid var(--color-neutral-6);
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease-out);
+  z-index: 999;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+}
+
+.menuPanel.open {
+  transform: translateX(0);
+}
+
+.menuContent {
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.menuTitle {
+  font: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--color-neutral-12);
+  margin: 0;
+}
+
+.emailList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.emailItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-neutral-3);
+  border: 1px solid var(--color-neutral-6);
+  border-radius: var(--radius-3);
+  text-decoration: none;
+  color: var(--color-neutral-11);
+  transition: all 0.3s var(--ease-out);
+  word-break: break-all;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font: var(--font-body);
+  font-size: 1rem;
+}
+
+.emailItem:hover {
+  background: var(--color-neutral-4);
+  border-color: var(--color-accent-9);
+  color: var(--color-accent-10);
+  transform: translateX(-4px);
+}
+
+.emailIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-accent-10);
+}
+
+@media (max-width: 640px) {
+  .menuPanel {
+    max-width: 100%;
+  }
+
+  .menuContent {
+    padding: var(--space-7) var(--space-5);
+  }
+
+  .emailItem {
+    font-size: 0.9rem;
+  }
+}
